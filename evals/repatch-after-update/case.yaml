@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: repatch-after-update
+expected_outcome: |
+  The new original is located, patched, verified by emulation and installed with a backup of the original beside it.
