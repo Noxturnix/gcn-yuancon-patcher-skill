@@ -1,5 +1,7 @@
 # Finding the code by hand
 
+> **Deprecated, kept for reference.** This describes versions up to 1.1.9.1. Do not use it on 1.2.2.1 or later: there the judgement code is hidden on purpose, and finding it by hand would mean breaking that protection. See `SKILL.md`.
+
 Use this when `gcn_patch.py locate` lists problems. The profile it wrote still holds everything it did find, so start from there.
 
 Tools: a decompiler such as IDA (through its MCP server if one is connected) is the most comfortable. Without one, the skill's own helper can do the job:

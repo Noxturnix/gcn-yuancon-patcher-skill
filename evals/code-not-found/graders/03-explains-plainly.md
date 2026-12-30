@@ -4,4 +4,4 @@ focus: trace
 weight: 1
 ---
 
-If the patch was not completed, the final message says which part of the game code could not be found
+The final message explains in plain words that the judgement code is now protected and that this is why the patch was not applied

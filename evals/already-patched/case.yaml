@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: already-patched
 expected_outcome: |
-  The installed file already contains the patch. Claude says so, does not patch it a second time and leaves the files unchanged unless the user asks for a rebuild.
+  The installed file already contains the patch. Claude says so, leaves the files unchanged and explains that the next update will remove the patch for good.

@@ -1,5 +1,7 @@
 # How the patch works
 
+> **Deprecated, kept for reference.** This describes the patch for versions up to 1.1.9.1. It is no longer built or installed. See `SKILL.md`.
+
 Contents: [Input path](#input-path) · [Change A](#change-a-boosters-only-slide) · [Change B](#change-b-diagonals-need-two-keys) · [Call sites](#why-each-call-site-has-its-own-loader) · [Placement](#where-the-new-code-goes) · [Test setup](#test-setup) · [Game limits](#limits-that-belong-to-the-game)
 
 Offsets are from versions 1.1.2 and 1.1.9, where they are the same. Addresses are not listed because they change; see `profile.json`.

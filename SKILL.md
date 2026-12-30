@@ -1,99 +1,67 @@
 ---
 name: gcn-yuancon-patcher-skill
-description: Re-applies the YuanCon controller judgement patch to GCN after a new game version is released, starting from the new original game file. The patch makes the eight booster directions stop hitting non-slide notes (tap, dual tap, beat, hold, multi tap) and makes diagonal flick notes need both direction keys (up-right = Up + Right). Use this whenever the user says GCN was updated or a new version came out, that the update wiped or broke their patch, that boosters hit tap notes again, that diagonals accept a single direction again, or asks to patch, re-patch, check or restore the GCN executable for a YuanCon or keyboard-style controller, even if they do not name this skill.
+description: "DEPRECATED: no longer patches GCN. Since version 1.2.2.1 the game protects its judgement code, so the YuanCon controller patch (boosters hit only slide notes, diagonals need both direction keys) cannot be re-applied without breaking that protection. Still use this whenever the user asks to patch, re-patch, check or restore the GCN executable for a YuanCon or keyboard-style controller, or says that an update wiped their patch, that boosters hit tap notes again or that diagonals accept a single direction again, even if they do not name this skill. It explains why the patch has ended, checks the installed file, restores an original from its backup, and helps with alternatives such as asking the developers for an option."
 ---
 
-# GCN YuanCon patcher
+# GCN YuanCon patcher (deprecated)
 
-The user plays GCN with a YuanCon controller, which the game sees as a keyboard. Two judgement rules are changed, for keyboard input only:
+This skill used to change two judgement rules in GCN for a YuanCon controller in keyboard mode: boosters hit only slide notes, and diagonal notes needed both direction keys. **It no longer patches the game.** The last version it worked on is 1.1.9.1.
 
-- **A. Boosters only slide.** The eight booster directions (left and right Up/Down/Left/Right) no longer hit tap, dual tap, beat, hold, dual hold or multi tap notes. They still work on flick, dual slide, slide-hold and scratch notes. The two hit keys work as before.
-- **B. Diagonals need two keys.** A diagonal flick, dual slide or slide-hold start needs both directions of one booster: up-right = Up + Right. Straight notes are unchanged.
+## Why it ended
 
-Every game update replaces the executable, so the patch has to be rebuilt for each version. Addresses move every time. The scripts find the code again by its shape and by how the pieces refer to each other, so never reuse addresses from an older version.
+Checked on 2026-12-29 with the original 1.2.2.1 executable:
 
-## Workflow
+- The judgement code is now deliberately obfuscated: flattened control flow, encrypted jump targets and scrambled pointers. `locate` finds almost none of the functions it needs, and the match calls that the patch redirected are hidden.
+- A new `code_hash` field sits next to the integrity information and note log that go with a play. Its name suggests that it identifies modified files. What it covers was not confirmed, so do not state it as fact.
 
-Scripts are in `scripts/` next to this file. Run them with uv, which fetches the Python packages they declare:
+The developers added this to stop changes to exactly this code. Patching would mean defeating that protection, in a game with online scores and multiplayer. So do not deobfuscate the code, search for the functions by hand, or look for another place to hook the same rules. The scripts are not broken, and repairing them would not help.
 
-```
-uv run --script <skill>/scripts/gcn_patch.py <command> ...
-```
+## When the user asks for the patch
 
-Without uv, make a virtual environment outside the game folder, `pip install pefile capstone unicorn`, and run them with its Python. Keep all working files in a temporary folder, not in the game folder.
+1. Check what is installed. This only reads files:
 
-### 1. Find the original file
+   ```
+   uv run --script <skill>/scripts/gcn_patch.py inspect "<game folder>"
+   ```
 
-```
-gcn_patch.py inspect "<game folder>"
-```
+2. Tell the user briefly that the patch has ended and why, that their game file was not changed, and what they can do instead (below). Say that this is a decision not to break the protection, not proof that it is impossible.
 
-This recognises the game's executable by content and shows version, hash and whether this patch is in it. Use the current folder if it is the game folder, otherwise ask where the game is installed.
+If the installed file is already patched, say so and leave it alone. The next update will remove the patch, and it cannot be put back.
 
-- Installed file **not patched**: normal after an update. Copy it to the temporary folder as `original.exe`.
-- Installed file **already patched**: the update has not happened, or the patch is still there. Tell the user. If they want a rebuild, use the `.orig` backup with the same version.
-- "Not patched by this tool" does not prove a file is untouched. If the user has applied other modifications, say that they will be carried along, or ask for a clean file.
+Do not build or install a patch for an older version either. The game updates itself, and an old executable does not match newer game files.
 
-### 2. Locate, build, verify
+## What still helps
 
-```
-gcn_patch.py  locate original.exe -o profile.json
-gcn_patch.py  build  original.exe profile.json -o patched.exe
-gcn_verify.py original.exe patched.exe profile.json
-```
+- **Asking the developers.** Offer to draft a request for two optional settings, off by default: "boosters only count for slide notes" and "diagonals need both directions". Mention that both make the game stricter, and that the two directions of a diagonal need a short window (about 50 ms). Leave it to the user to send it, and to decide whether to mention the patch.
+- **Controller setup.** Keyboard mode and key binding work without the patch. See `README.md`.
+- **Gamepad mode is not a known way around it.** In 1.1.9 it used the same combined hit and direction code as the keyboard. This was not checked in 1.2.2.1; trying it in the game is harmless.
 
-Each takes seconds. `locate` must end with "everything located, no problems", `build` must report the checksum as valid or not used, and `verify` must end with "RESULT: all checks passed".
+## Restore an original
 
-`verify` runs the game's own input and judgement code in an emulator, original against patched, over every note type, both boosters, all directions, mirror and 180-degree options, and random booster play. This is what shows that the patch is right for this version, so do not install without it.
+Backups are next to the game as `<name>.v<version>.orig`.
 
-| Result | Meaning | What to do |
-|---|---|---|
-| `locate` lists PROBLEMS (exit 2) | The game's code changed in that place | Read `references/finding-code-by-hand.md` and work through each problem |
-| `verify` exits 3 | The original did not behave as expected in the emulator, so the test setup is out of date | Read "Test setup" in `references/how-it-works.md`; the patch is neither proven nor disproven |
-| `verify` exits 1 | The patch does the wrong thing | Do not install. Read `references/how-it-works.md` and compare the failing group with the code |
+1. Run `inspect` on the game folder. Restore only if the installed file is patched and a backup has **the same version**. An older backup does not match the rest of the game files and would not bring the patch back, because it is an unpatched original.
+2. If the game is running, ask the user to close it. Do not end it yourself.
+3. Copy the backup over the installed executable, then check that both have the same SHA-256.
 
-Clearing a problem from the profile or loosening an expected result just to get past a stop defeats the purpose: a wrong redirect in the judgement code can crash the game mid-song. If it cannot be resolved, leave the game as it is and tell the user what was found.
+If no backup has the right version, suggest reinstalling or updating the game.
 
-### 3. Install
+## If a newer version comes out
 
-The user asked for the patch, so installing it is part of the job once every check has passed.
+The protection could be removed one day. To check, copy the new executable to a temporary folder and run `locate` there, which only reads it:
 
 ```
-gcn_patch.py install "<installed executable>" --original original.exe --patched patched.exe
+uv run --script <skill>/scripts/gcn_patch.py locate original.exe -o profile.json
 ```
 
-It refuses if the game is running (ask the user to close it; do not end it yourself) or if the installed file is not the original that was patched. It keeps a verified backup next to the game as `<name>.v<version>.orig` and checks the result's hash.
-
-To undo, copy that backup over the installed executable. Only use a backup of the same version as the rest of the game files.
-
-### 4. Remember this version
-
-```
-gcn_patch.py learn original.exe profile.json
-```
-
-This adds the new version's code shapes to `scripts/fingerprints.json`, which keeps recognition strong as the game drifts. Do it only after `verify` passed.
-
-### 5. Report
-
-Tell the user, briefly:
-
-- the version patched, and that both changes are installed;
-- where the backup is and how to go back;
-- that it was tested by emulating the game's code, not by playing. Ask them to try a song with taps, holds and diagonals;
-- that the two keys of a diagonal may land up to N updates apart (`verify` prints the figure). This is the game's own limit;
-- that the next update will remove the patch again;
-- the online-score caution below, if they have not heard it before.
+- **PROBLEMS, with shape matches around 0.1 to 0.2:** still protected. Stop here and say so.
+- **"everything located, no problems":** the protection seems to be gone. Do not patch yet. Tell the user and ask whether they want to bring the skill back. The full workflow is in this repository's history, in the version of `SKILL.md` at commit `8b7cd85`.
 
 ## Boundaries
 
-- The game sends integrity information along with online scores, so a modified executable may be noticed. Do not disable, bypass or falsify any of that, even to make the patch "work". Tell the user about the risk and let them decide how to play.
-- Change only the two rules above. Other wishes (update prompts, timing windows, more keys) are separate requests.
-- Do not start the game yourself; leave that to the user.
-- Do not upload the executable or parts of it anywhere.
+- Do not disable, bypass or falsify the game's protection or the integrity information it sends with online scores.
+- Do not start the game, and do not upload the executable or parts of it anywhere.
 
-## Reference files
+## Kept for reference
 
-- `README.md`: written for the user. Covers installing this skill, switching the controller to Keyboard mode, binding its buttons and troubleshooting. Use it when they ask about setup, or when the patch is installed but the controller does not respond as expected.
-- `references/how-it-works.md`: how input becomes a judgement, what each patched call does, where the new code goes, and the test setup. Read it when `verify` fails or before changing the patch.
-- `references/finding-code-by-hand.md`: how to find each address with a disassembler and complete `profile.json`. Read it when `locate` reports problems.
+`scripts/` and `references/` are unchanged apart from a notice, and describe versions up to 1.1.9.1. Only `inspect` and `locate` are still in use.
