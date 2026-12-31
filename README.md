@@ -1,29 +1,25 @@
-# GCN YuanCon patcher (deprecated)
+# GCN YuanCon patcher (no longer needed)
 
-> **This skill no longer patches the game.** GCN 1.2.2.1 protects the code that the patch changed, and patching it would mean breaking that protection. The last version that could be patched is 1.1.9.1.
+> **You do not need this patch anymore.** Since version 1.2.3, GCN has both changes as official settings: **Booster Slide Only** and **Strict Diagonals**. Update the game and turn them on.
 
-The patch made GCN play better with a YuanCon controller in Keyboard mode. It changed two rules:
+The patch made GCN play better with a YuanCon controller in Keyboard mode. The game can now do the same by itself:
 
-| | The game's own rule | With the patch (up to 1.1.9.1) |
+| Setting in GCN 1.2.3 or later | Off | On |
 |---|---|---|
-| **Moving a booster** | Also hits tap, dual tap, beat, hold, dual hold and multi tap notes | Only counted for flick, dual slide, slide-hold and scratch notes |
-| **Diagonal notes** (such as ↗) | One direction is enough (Up or Right) | Needed both directions (Up + Right) |
+| **Booster Slide Only** | Moving a booster also hits other notes, such as taps and holds | Moving a booster only hits slides, slide-holds and scratches |
+| **Strict Diagonals** | One direction is enough for a diagonal note such as ↗ (Up or Right) | A diagonal note needs both directions (Up + Right) |
 
-**Contents:** [What happened](#what-happened) · [What you can do](#what-you-can-do) · [Set up the controller](#set-up-the-controller) · [Undo the patch](#undo-the-patch) · [Troubleshooting](#troubleshooting) · [Good to know](#good-to-know)
+**Contents:** [Turn on the settings](#turn-on-the-settings) · [Set up the controller](#set-up-the-controller) · [If you used the patch](#if-you-used-the-patch) · [Troubleshooting](#troubleshooting) · [Good to know](#good-to-know)
 
-## What happened
+## Turn on the settings
 
-Every game update replaces the game file and removes the patch. Until 1.1.9.1 it could be put back each time. In 1.2.2.1 the developers scrambled the judgement code on purpose, so the patch can no longer be applied without breaking that protection. The game also has a new field that probably identifies changed game files, although this was not confirmed.
+1. Update GCN to version 1.2.3 or later.
+2. Start the game and open **Options > Input**.
+3. Turn on **Booster Slide Only** and **Strict Diagonals**. They are below Key Bindings.
 
-Nothing is wrong with your controller or your installation.
+The two settings are separate. Turn on both to get what the patch did.
 
-## What you can do
-
-- **Ask the developers** for two optional settings: "boosters only count for slide notes" and "diagonals need both directions". Claude can write the message for you.
-- **Keep playing with the controller.** Keyboard mode and key bindings do not need the patch.
-- **Ask Claude to check a later version.** If the protection is ever removed, the skill could be brought back.
-
-You do not need to install this skill to play. If you already have it, you can keep it for the points above or delete its folder:
+You do not need this skill for that. If you have it installed, you can delete its folder:
 
 ```
 %USERPROFILE%\.claude\skills\gcn-yuancon-patcher-skill
@@ -39,43 +35,40 @@ You do not need to install this skill to play. If you already have it, you can k
 ### Bind the buttons in the game
 
 1. Start GCN and open **Options > Input > Key Bindings**.
-2. Select an action, then press the matching button or move the matching booster on the controller.
-3. Do this for all ten actions:
+2. Select **YUANCON**. This applies the game's own preset for the controller (H/WASD + G/OKL;).
 
-   | Left hand | On the controller | Right hand | On the controller |
-   |---|---|---|---|
-   | **Left Hit** | Left booster's button | **Right Hit** | Right booster's button |
-   | **Left Up** | Left booster up | **Right Up** | Right booster up |
-   | **Left Left** | Left booster left | **Right Left** | Right booster left |
-   | **Left Down** | Left booster down | **Right Down** | Right booster down |
-   | **Left Right** | Left booster right | **Right Right** | Right booster right |
+If a button or direction does not match after that, bind it by hand: select the action, then press the matching button or move the matching booster on the controller. These are the ten actions:
+
+| Left hand | On the controller | Right hand | On the controller |
+|---|---|---|---|
+| **Left Hit** | Left booster's button | **Right Hit** | Right booster's button |
+| **Left Up** | Left booster up | **Right Up** | Right booster up |
+| **Left Left** | Left booster left | **Right Left** | Right booster left |
+| **Left Down** | Left booster down | **Right Down** | Right booster down |
+| **Left Right** | Left booster right | **Right Right** | Right booster right |
 
 Move the booster straight in one direction while binding. A diagonal presses two keys at once, and the wrong one may be saved. Diagonals have no action of their own: the game combines the two directions.
 
 **Left Hit (Alt)** and **Right Hit (Alt)** are optional. Use them if you want a second button for a hit.
 
-## Undo the patch
+## If you used the patch
 
-This is only needed if your installed game file is still patched. An update to 1.2.2.1 or later has already removed the patch.
+Just update the game. The update replaces the patched file, and the two settings take over from the patch. You do not have to undo anything first.
 
-Close the game and ask Claude:
-
-> Restore the original GCN file.
-
-To do it yourself, look in the game folder for the backup whose name ends in `.v<version>.orig`. Delete the patched game file, copy the backup, and remove `.v<version>.orig` from the copy's name.
-
-**Only use a backup of the version you have installed.** An older backup does not match the updated game files. It is also an unpatched original, so it does not bring the patch back.
+The patch left backups in the game folder, with names that end in `.v<version>.orig`. Once you have updated, you can delete them. Do not copy an old backup over the updated game: it does not match the newer game files.
 
 ## Troubleshooting
 
 | Problem | What to try |
 |---|---|
-| Boosters hit tap notes again, or one direction is enough for a diagonal | These are the game's own rules. An update has removed the patch, and it cannot be put back |
+| Boosters hit tap notes, or one direction is enough for a diagonal | Turn on **Booster Slide Only** and **Strict Diagonals** in Options > Input. If you used the patch, an update has removed it, and these settings replace it |
+| The two settings are not there | Your game is older than 1.2.3. Update it |
 | Nothing happens when you press a button while binding | The controller is probably not in Keyboard mode. Hold the middle button and the left booster for 5 seconds again |
 | The wrong direction was bound | Select the action again and move the booster straight, not diagonally |
 
 ## Good to know
 
-- **Online scores:** the game sends information about its own files along with online scores. If you still use a patched older version, it may be noticed.
+- **The patch only worked up to version 1.1.9.1.** Version 1.2.2.1 protected the code that it changed. The official settings replace it, so it will not come back.
+- **Do not keep playing on a patched older version.** The game sends information about its own files along with online scores, so a changed file may be noticed.
 - **Your game file stays on your PC:** the skill does not upload it anywhere.
 - **The old instructions** are in this repository's history, at commit `8b7cd85`.

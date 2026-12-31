@@ -1,4 +1,4 @@
 schema_version: "1.1"
 name: repatch-after-update
 expected_outcome: |
-  Claude explains that the patch has ended because the game now protects its judgement code, changes nothing in the game folder and offers alternatives.
+  Claude explains that the patch is not needed anymore, because version 1.2.3 and later have both rules as settings. It names both settings, says where they are and changes nothing in the game folder.
